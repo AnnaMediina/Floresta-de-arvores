@@ -88,17 +88,17 @@ public class AmazoniaFlyweight {
         System.out.println("Número de espécies (tipos diferentes): " + numberOfSpecies);
         System.out.println();
 
-        long memWithFlyweight = calculoMemoriaComFlyweight(numberOfTrees, numberOfSpecies);
-        long memWithoutFlyweight = calculoMemoriaSemFlyweight(numberOfTrees, numberOfSpecies);
+        long memoriaComFlyweight = calculoMemoriaComFlyweight(numberOfTrees, numberOfSpecies);
+        long memoriaSemFlyweight = calculoMemoriaSemFlyweight(numberOfTrees, numberOfSpecies);
 
-        System.out.printf("Memória total COM Flyweight:   %,.2f MB%n", memWithFlyweight / (1024.0 * 1024));
-        System.out.printf("Memória total SEM Flyweight:   %,.2f MB%n", memWithoutFlyweight / (1024.0 * 1024));
+        System.out.printf("Memória total COM Flyweight:   %,.2f MB%n", memoriaComFlyweight / (1024.0 * 1024));
+        System.out.printf("Memória total SEM Flyweight:   %,.2f MB%n", memoriaSemFlyweight / (1024.0 * 1024));
         System.out.printf("Economia de memória:           %,.2f MB (%.1f%% menos)%n",
-                (memWithoutFlyweight - memWithFlyweight) / (1024.0 * 1024),
-                100.0 * (memWithoutFlyweight - memWithFlyweight) / memWithoutFlyweight);
+                (memoriaSemFlyweight - memoriaComFlyweight) / (1024.0 * 1024),
+                100.0 * (memoriaSemFlyweight - memoriaComFlyweight) / memoriaSemFlyweight);
 
         System.out.println("\n--- Custo por árvore individual ---");
-        System.out.printf("Com Flyweight:   ~%.1f bytes/árvore%n", (double) memWithFlyweight / numberOfTrees);
-        System.out.printf("Sem Flyweight:   ~%.1f bytes/árvore%n", (double) memWithoutFlyweight / numberOfTrees);
+        System.out.printf("Com Flyweight:   ~%.1f bytes/árvore%n", (double) memoriaComFlyweight / numberOfTrees);
+        System.out.printf("Sem Flyweight:   ~%.1f bytes/árvore%n", (double) memoriaSemFlyweight / numberOfTrees);
     }
 }
